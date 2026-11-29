@@ -87,6 +87,12 @@ Each pipeline uses **synthetic data** to demonstrate the integration pattern. Th
 | [network-pcap-analyzer](https://github.com/rumaiiis/network-pcap-analyzer) | PCAP analysis with beaconing and DNS tunnel detection |
 | [entra-posture-audit](https://github.com/rumaiiis/entra-posture-audit) | Microsoft Entra ID security posture assessment |
 
+## See Also
+
+- [threat-intel-aggregator](https://github.com/rumaiiis/threat-intel-aggregator) -- IOC aggregation from public feeds with weekly digest generation
+- [evtx-triage](https://github.com/rumaiiis/evtx-triage) -- DFIR triage tool for Windows event log analysis
+- [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) -- YAML-based IR playbook execution with API integrations
+
 ## License
 
 MIT
