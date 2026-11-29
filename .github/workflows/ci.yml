@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run pipelines
+        run: |
+          python workflows/phishing_to_intel.py
+          python workflows/evtx_to_sentinel.py
+          python workflows/full_incident_pipeline.py
+
+      - name: Verify outputs
+        run: |
+          test -f output/phishing_iocs_enriched.stix.json
+          test -f output/phishing_analysis_summary.json
+          test -f output/evtx_coverage_layer.json
+          test -f output/evtx_sentinel_report.json
+          test -f output/full_incident_report.json
+          echo "All pipeline outputs verified"

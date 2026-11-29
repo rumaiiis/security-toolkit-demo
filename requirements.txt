@@ -1,0 +1,8 @@
+# All demos use only the Python standard library.
+# Install the individual tools for real analysis:
+#   pip install -e ../phish-analyzer
+#   pip install -e ../threat-intel-aggregator
+#   pip install -e ../evtx-triage
+#   pip install -e ../sentinel-coverage-dashboard
+#   pip install -e ../ir-playbook-runner
+#   pip install -e ../soc-metrics-tracker
