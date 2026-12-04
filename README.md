@@ -112,6 +112,10 @@ Output goes to `output/`. All data is synthetic. For real analysis, install the 
 | [network-pcap-analyzer](https://github.com/rumaiiis/network-pcap-analyzer) | PCAP analysis, C2 beacon and exfil detection |
 | [entra-posture-audit](https://github.com/rumaiiis/entra-posture-audit) | Entra ID security posture assessment |
 
+## Author
+
+**Rumais PP** -- Detection Engineer -- [rumaiiis.github.io](https://rumaiiis.github.io) -- [LinkedIn](https://www.linkedin.com/in/rumais-pp)
+
 ## License
 
 MIT

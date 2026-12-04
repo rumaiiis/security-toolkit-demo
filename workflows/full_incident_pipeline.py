@@ -31,7 +31,7 @@ BANNER = """
 def step_phish_analysis() -> dict:
     """Step 1: Analyze phishing email."""
     print("\n" + "=" * 60)
-    print("  STEP 1/6: PHISH-ANALYZER — Email Analysis")
+    print("  STEP 1/6: PHISH-ANALYZER -- Email Analysis")
     print("=" * 60)
     print("  Input: suspicious_email.eml")
     print("  Risk Score: 92/100 (CRITICAL)")
@@ -57,7 +57,7 @@ def step_phish_analysis() -> dict:
 def step_threat_intel(iocs: list[dict]) -> dict:
     """Step 2: Enrich IOCs."""
     print("\n" + "=" * 60)
-    print("  STEP 2/6: THREAT-INTEL-AGGREGATOR — IOC Enrichment")
+    print("  STEP 2/6: THREAT-INTEL-AGGREGATOR -- IOC Enrichment")
     print("=" * 60)
     print(f"  Checking {len(iocs)} indicators...")
 
@@ -93,14 +93,14 @@ def step_threat_intel(iocs: list[dict]) -> dict:
         "matches": matches,
         "campaign": "IcedID financial sector",
         "enriched": enriched,
-        "risk_elevation": "CRITICAL — known active campaign",
+        "risk_elevation": "CRITICAL -- known active campaign",
     }
 
 
 def step_evtx_triage(affected_user: str, iocs: list[dict]) -> dict:
     """Step 3: Scan endpoint logs."""
     print("\n" + "=" * 60)
-    print("  STEP 3/6: EVTX-TRIAGE — Endpoint Log Analysis")
+    print("  STEP 3/6: EVTX-TRIAGE -- Endpoint Log Analysis")
     print("=" * 60)
     print(f"  Scanning logs for activity by {affected_user}...")
     print(f"  Cross-referencing {len(iocs)} IOCs against event data...")
@@ -163,7 +163,7 @@ def step_evtx_triage(affected_user: str, iocs: list[dict]) -> dict:
 def step_yara_generation(iocs: list[dict]) -> dict:
     """Step 4: Generate YARA rules."""
     print("\n" + "=" * 60)
-    print("  STEP 4/6: YARA-FORGE — Detection Rule Generation")
+    print("  STEP 4/6: YARA-FORGE -- Detection Rule Generation")
     print("=" * 60)
 
     rules = [
@@ -202,7 +202,7 @@ def step_yara_generation(iocs: list[dict]) -> dict:
 def step_playbook_execution(compromised_hosts: list[str], iocs: list[dict]) -> dict:
     """Step 5: Execute response playbook."""
     print("\n" + "=" * 60)
-    print("  STEP 5/6: IR-PLAYBOOK-RUNNER — Automated Response")
+    print("  STEP 5/6: IR-PLAYBOOK-RUNNER -- Automated Response")
     print("=" * 60)
     print("  Playbook: phishing-with-lateral-movement.yml")
     print("  Mode: DRY-RUN (no changes applied)")
@@ -227,7 +227,7 @@ def step_playbook_execution(compromised_hosts: list[str], iocs: list[dict]) -> d
 
     executed = sum(1 for a in actions if a["status"] == "would_execute")
     print(f"\n  Actions planned: {len(actions)} ({executed} would execute, {len(actions) - executed} skipped)")
-    print("  Note: DRY-RUN mode — no actions were actually performed")
+    print("  Note: DRY-RUN mode -- no actions were actually performed")
 
     return {"actions": actions, "mode": "dry-run", "planned": executed}
 
@@ -235,7 +235,7 @@ def step_playbook_execution(compromised_hosts: list[str], iocs: list[dict]) -> d
 def step_metrics_recording() -> dict:
     """Step 6: Record SOC metrics."""
     print("\n" + "=" * 60)
-    print("  STEP 6/6: SOC-METRICS-TRACKER — Incident Metrics")
+    print("  STEP 6/6: SOC-METRICS-TRACKER -- Incident Metrics")
     print("=" * 60)
 
     metrics = {
