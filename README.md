@@ -2,96 +2,79 @@
 
 [![CI](https://github.com/rumaiiis/security-toolkit-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/rumaiiis/security-toolkit-demo/actions/workflows/ci.yml)
 
-Integration demos showing how the security toolkit repos work together in real incident workflows.
+Shows how the individual security tools connect end-to-end. Three pipelines, each wiring multiple repos together the way they'd run during a real incident.
 
 ## Pipelines
 
-### Phishing-to-Intel Pipeline
+### Phishing to intel
 
-**`workflows/phishing_to_intel.py`**
+`workflows/phishing_to_intel.py`
 
-Demonstrates [phish-analyzer](https://github.com/rumaiiis/phish-analyzer) + [threat-intel-aggregator](https://github.com/rumaiiis/threat-intel-aggregator) working together:
-
-1. **phish-analyzer** extracts IOCs from a suspicious email (URLs, domains, IPs, file hashes)
-2. **threat-intel-aggregator** enriches those IOCs against URLhaus, ThreatFox, Feodo Tracker
-3. Combined results exported as a **STIX 2.1** bundle
+Phishing email comes in, IOCs come out enriched.
 
 ```
-phish-analyzer --> threat-intel-aggregator --> STIX 2.1 Bundle
+phish-analyzer  -->  threat-intel-aggregator  -->  STIX 2.1 bundle
+(extract IOCs)      (enrich via URLhaus,           (ready for TIP
+                     ThreatFox, Feodo)              import)
 ```
 
-### EVTX-to-Sentinel Pipeline
+### EVTX to ATT&CK coverage
 
-**`workflows/evtx_to_sentinel.py`**
+`workflows/evtx_to_sentinel.py`
 
-Demonstrates [evtx-triage](https://github.com/rumaiiis/evtx-triage) + [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) working together:
-
-1. **evtx-triage** parses Windows event logs and detects suspicious patterns
-2. **sentinel-coverage-dashboard** maps detections to MITRE ATT&CK
-3. Gap analysis identifies where additional detection coverage is needed
-4. Outputs an **ATT&CK Navigator** layer JSON
+Triage endpoint logs, map what you detected to ATT&CK, see where you have gaps.
 
 ```
-evtx-triage --> sentinel-coverage-dashboard --> ATT&CK Navigator Layer
+evtx-triage  -->  sentinel-coverage-dashboard  -->  ATT&CK Navigator layer
+(parse + detect)   (map to techniques,              (visual coverage
+                    find gaps)                        map)
 ```
 
-### Full Incident Response Pipeline
+### Full incident response
 
-**`workflows/full_incident_pipeline.py`**
+`workflows/full_incident_pipeline.py`
 
-End-to-end incident workflow using six tools:
-
-1. **phish-analyzer** — extract IOCs from phishing email
-2. **threat-intel-aggregator** — enrich IOCs against threat feeds
-3. **evtx-triage** — scan endpoint logs for related activity
-4. **yara-forge** — generate YARA rules from artifacts
-5. **ir-playbook-runner** — execute response playbook (dry-run)
-6. **soc-metrics-tracker** — record incident metrics (MTTD/MTTR)
+End-to-end: from initial phish through to metrics. Six tools chained together.
 
 ```
 phish-analyzer --> threat-intel-aggregator --> evtx-triage -->
 yara-forge --> ir-playbook-runner --> soc-metrics-tracker
 ```
 
-## Quick Start
+1. Extract IOCs from phishing email
+2. Enrich against threat feeds
+3. Scan endpoint logs for related activity
+4. Generate YARA rules from artifacts
+5. Execute response playbook (dry-run)
+6. Record incident metrics (MTTD/MTTR)
+
+## Run it
 
 ```bash
-# Clone
 git clone https://github.com/rumaiiis/security-toolkit-demo.git
 cd security-toolkit-demo
 
-# Run any pipeline
 python3 workflows/phishing_to_intel.py
 python3 workflows/evtx_to_sentinel.py
 python3 workflows/full_incident_pipeline.py
 ```
 
-Outputs are written to `output/`.
+Output goes to `output/`. All data is synthetic. For real analysis, install the individual tools and point them at real data.
 
-## How It Works
+## Tools in the ecosystem
 
-Each pipeline uses **synthetic data** to demonstrate the integration pattern. The scripts simulate realistic inputs and outputs matching the actual tool interfaces. For real analysis, install the individual tools and point them at real data.
-
-## Related Tools
-
-| Tool | Description |
+| Tool | What it does |
 |------|-------------|
-| [phish-analyzer](https://github.com/rumaiiis/phish-analyzer) | Email phishing analysis with SPF/DKIM/DMARC validation |
-| [threat-intel-aggregator](https://github.com/rumaiiis/threat-intel-aggregator) | Multi-feed threat intelligence with STIX 2.1 export |
-| [evtx-triage](https://github.com/rumaiiis/evtx-triage) | Windows event log parsing and suspicious pattern detection |
-| [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) | MITRE ATT&CK coverage mapping for Sentinel rules |
-| [yara-forge](https://github.com/rumaiiis/yara-forge) | YARA rule generation, validation, and quality scoring |
-| [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) | Lightweight SOAR with YAML playbooks and dry-run mode |
-| [soc-metrics-tracker](https://github.com/rumaiiis/soc-metrics-tracker) | SOC performance metrics (MTTD, MTTR, false positive rates) |
-| [cloud-audit-toolkit](https://github.com/rumaiiis/cloud-audit-toolkit) | Multi-cloud security auditing (AWS, Azure, GCP) |
-| [network-pcap-analyzer](https://github.com/rumaiiis/network-pcap-analyzer) | PCAP analysis with beaconing and DNS tunnel detection |
-| [entra-posture-audit](https://github.com/rumaiiis/entra-posture-audit) | Microsoft Entra ID security posture assessment |
-
-## See Also
-
-- [threat-intel-aggregator](https://github.com/rumaiiis/threat-intel-aggregator) -- IOC aggregation from public feeds with weekly digest generation
-- [evtx-triage](https://github.com/rumaiiis/evtx-triage) -- DFIR triage tool for Windows event log analysis
-- [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) -- YAML-based IR playbook execution with API integrations
+| [phish-analyzer](https://github.com/rumaiiis/phish-analyzer) | Phishing email triage, header analysis, IOC extraction |
+| [threat-intel-aggregator](https://github.com/rumaiiis/threat-intel-aggregator) | Multi-feed IOC aggregation, STIX 2.1 export |
+| [evtx-triage](https://github.com/rumaiiis/evtx-triage) | Windows event log triage with detection rules |
+| [sentinel-coverage-dashboard](https://github.com/rumaiiis/sentinel-coverage-dashboard) | ATT&CK coverage mapping for Sentinel analytics rules |
+| [yara-forge](https://github.com/rumaiiis/yara-forge) | YARA rule generation, validation, quality scoring |
+| [ir-playbook-runner](https://github.com/rumaiiis/ir-playbook-runner) | YAML-based IR playbooks with dry-run mode |
+| [soc-metrics-tracker](https://github.com/rumaiiis/soc-metrics-tracker) | MTTD, MTTR, false positive rate tracking |
+| [cloud-audit-toolkit](https://github.com/rumaiiis/cloud-audit-toolkit) | AWS security audit with CIS mapping |
+| [network-pcap-analyzer](https://github.com/rumaiiis/network-pcap-analyzer) | PCAP analysis, C2 beacon and exfil detection |
+| [entra-posture-audit](https://github.com/rumaiiis/entra-posture-audit) | Entra ID security posture assessment |
 
 ## License
 
