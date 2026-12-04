@@ -121,3 +121,10 @@ Output goes to `output/`. All data is synthetic. For real analysis, install the 
 ## License
 
 MIT
+
+## Docker
+
+```bash
+docker build -t rumaiiis/security-toolkit-demo .
+docker run --rm rumaiiis/security-toolkit-demo
+```
