@@ -82,6 +82,18 @@ def _load_pipelines() -> dict:
     except ImportError:
         pass
 
+    try:
+        from workflows.insider_threat_investigation import run_pipeline as insider_main
+        pipelines["insider-threat"] = insider_main
+    except ImportError:
+        pass
+
+    try:
+        from workflows.supply_chain_attack import run_pipeline as supply_main
+        pipelines["supply-chain"] = supply_main
+    except ImportError:
+        pass
+
     return pipelines
 
 
