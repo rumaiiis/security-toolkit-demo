@@ -177,8 +177,15 @@ h2 {{ font-size:1.2rem;margin:2rem 0 1rem;padding-bottom:0.4rem;border-bottom:1p
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate pipeline visualization")
-    parser.add_argument("-o", "--output-dir", type=Path, default=Path("output"))
+    parser = argparse.ArgumentParser(
+        description="Generate interactive SVG pipeline architecture diagram",
+        epilog="""examples:
+  python workflows/visualize.py                  Generate with default output
+  python workflows/visualize.py -o ./report      Custom output directory""",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument("-o", "--output-dir", type=Path, default=Path("output"),
+                        help="Output directory for HTML visualization (default: output/)")
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
