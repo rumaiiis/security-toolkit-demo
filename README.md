@@ -48,6 +48,42 @@ yara-forge --> ir-playbook-runner --> soc-metrics-tracker
 5. Execute response playbook (dry-run)
 6. Record incident metrics (MTTD/MTTR)
 
+## Sample output
+
+```text
+$ python3 workflows/full_incident_pipeline.py
+
+=== Full Incident Response Pipeline ===
+Using synthetic data throughout.
+
+Stage 1/6: Phishing Analysis (phish-analyzer)          [DONE]  1.2s
+  -> Extracted 4 IOCs: 2 URLs, 1 IP, 1 domain
+  -> Verdict: malicious (confidence: high)
+
+Stage 2/6: Threat Intel Enrichment (threat-intel)       [DONE]  2.1s
+  -> URLhaus: 1 match (malware_download)
+  -> ThreatFox: 1 match (Emotet C2)
+  -> STIX bundle: 6 indicators written
+
+Stage 3/6: Endpoint Log Triage (evtx-triage)           [DONE]  1.8s
+  -> 1,247 events parsed, 23 detections
+  -> ATT&CK: T1059.001, T1547.001, T1003.001
+
+Stage 4/6: YARA Rule Generation (yara-forge)            [DONE]  0.9s
+  -> Generated 2 rules from extracted artifacts
+  -> Quality: B+ (specificity: good, metadata: complete)
+
+Stage 5/6: IR Playbook Execution (ir-playbook-runner)   [DONE]  0.4s
+  -> Playbook: phishing-response (dry-run)
+  -> Steps: 4 completed, 1 skipped
+
+Stage 6/6: Metrics Recording (soc-metrics-tracker)      [DONE]  0.3s
+  -> MTTD: 12 min | MTTR: 47 min | SLA: met
+
+Pipeline complete: 6/6 stages passed | Total: 6.7s
+Artifacts saved to output/
+```
+
 ## Run it
 
 ```bash
