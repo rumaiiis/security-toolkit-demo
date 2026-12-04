@@ -1,0 +1,48 @@
+$ python workflows/phishing_to_intel.py --email samples/phish.eml -o ./output
+
+[*] Phishing-to-Intel Pipeline
+[*] Stage 1: phish-analyzer
+
+  Parsing: samples/phish.eml
+  SPF: FAIL | DKIM: NONE | DMARC: FAIL
+  URLs extracted:    3
+  Attachments:       1 (macro-enabled .xlsm)
+  IOCs extracted:    7
+  Risk score:        82/100 [HIGH]
+
+[*] Stage 2: threat-intel-aggregator
+
+  Enriching 7 IOCs against feeds...
+  URLhaus:    2 hits (malware_download)
+  ThreatFox:  1 hit  (AsyncRAT C2)
+  Feodo:      0 hits
+  Total enriched: 3/7 IOCs matched known threats
+
+[*] Stage 3: STIX export
+
+  Indicators:  7
+  Sightings:   3
+  Malware:     1 (AsyncRAT)
+  Bundle:      output/phishing-intel.stix.json
+
+[*] Done. 3 of 7 IOCs matched known threat intelligence.
+
+---
+
+$ python workflows/evtx_to_sentinel.py --logs samples/evtx/ -o ./output
+
+[*] EVTX-to-Sentinel Pipeline
+[*] Stage 1: evtx-triage
+
+  Parsed 2,341 events from 4 log files
+  Detections:  6 findings (2 critical, 3 high, 1 medium)
+  Timeline:    output/timeline.csv
+
+[*] Stage 2: sentinel-coverage-dashboard
+
+  Mapping 6 findings to ATT&CK...
+  Techniques:  4 unique (T1003.001, T1059.001, T1078, T1110.001)
+  Tactics:     3 (Credential Access, Execution, Initial Access)
+  Coverage:    output/attack-coverage.json
+
+[*] Done. Navigator layer exported for Sentinel import.
