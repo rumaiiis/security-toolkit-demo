@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/rumaiiis/security-toolkit-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/rumaiiis/security-toolkit-demo/actions/workflows/ci.yml)
 
+![Python](https://img.shields.io/badge/python-3.9%2B-blue?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
 Shows how the individual security tools connect end-to-end. Three pipelines, each wiring multiple repos together the way they'd run during a real incident.
 
 ## Pipelines
