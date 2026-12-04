@@ -37,7 +37,7 @@ def _arrow(x1: int, y1: int, x2: int, y2: int, color: str = "#30363d") -> str:
 
 
 def build_pipeline_svg() -> str:
-    w, h = 900, 500
+    w, h = 920, 700
     defs = (
         '<defs><marker id="arrowhead" markerWidth="8" markerHeight="6" '
         'refX="8" refY="3" orient="auto">'
@@ -92,6 +92,44 @@ def build_pipeline_svg() -> str:
     elements.append(_tool_box(560, 380, "soc-metrics", "Track KPIs", "#f1c40f"))
     elements.append(_arrow(620, 355, 620, 380, "#f1c40f"))
 
+    # Pipeline 4: Ransomware Triage
+    elements.append(
+        f'<text x="20" y="470" font-family="monospace" font-size="13" '
+        f'font-weight="bold" fill="#f85149">Pipeline 4: Ransomware Triage</text>'
+    )
+    ransom_tools = [
+        ("evtx-triage", "Indicator scan", 20),
+        ("yara-forge", "Rule gen", 200),
+        ("pcap-analyzer", "C2 detection", 380),
+        ("ir-playbook", "Containment", 560),
+        ("soc-metrics", "Record KPIs", 740),
+    ]
+    for label, desc, x in ransom_tools:
+        elements.append(_tool_box(x, 485, label, desc, "#f85149"))
+    for i in range(len(ransom_tools) - 1):
+        x1 = ransom_tools[i][2] + 160
+        x2 = ransom_tools[i + 1][2]
+        elements.append(_arrow(x1, 515, x2, 515, "#f85149"))
+
+    # Pipeline 5: Cloud Compromise
+    elements.append(
+        f'<text x="20" y="580" font-family="monospace" font-size="13" '
+        f'font-weight="bold" fill="#a371f7">Pipeline 5: Cloud Compromise Investigation</text>'
+    )
+    cloud_tools = [
+        ("cloud-audit", "Config scan", 20),
+        ("entra-posture", "Identity risk", 200),
+        ("threat-intel", "IOC enrich", 380),
+        ("detect-as-code", "Rule gen", 560),
+        ("coverage-dash", "Gap analysis", 740),
+    ]
+    for label, desc, x in cloud_tools:
+        elements.append(_tool_box(x, 595, label, desc, "#a371f7"))
+    for i in range(len(cloud_tools) - 1):
+        x1 = cloud_tools[i][2] + 160
+        x2 = cloud_tools[i + 1][2]
+        elements.append(_arrow(x1, 625, x2, 625, "#a371f7"))
+
     return (
         f'<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" '
         f'style="background:#0a0f0a;border-radius:8px">\n'
@@ -126,6 +164,27 @@ def build_summary_cards() -> str:
                 ("YARA rules", "3", "#9b59b6"),
                 ("Playbook steps", "8", "#00ff88"),
                 ("MTTR", "47min", "#f1c40f"),
+            ],
+        },
+        {
+            "name": "Ransomware Triage",
+            "stats": [
+                ("Hosts affected", "3", "#f85149"),
+                ("Data exfil", "487MB", "#e67e22"),
+                ("YARA rules", "3", "#9b59b6"),
+                ("Actions planned", "7", "#00ff88"),
+                ("MTTD", "8min", "#3498db"),
+                ("MTTR", "22min", "#f1c40f"),
+            ],
+        },
+        {
+            "name": "Cloud Compromise Investigation",
+            "stats": [
+                ("Cloud findings", "4", "#a371f7"),
+                ("Identity risks", "4", "#f85149"),
+                ("IOCs enriched", "3", "#e67e22"),
+                ("Rules generated", "4", "#00ff88"),
+                ("Coverage", "57%", "#f1c40f"),
             ],
         },
     ]
